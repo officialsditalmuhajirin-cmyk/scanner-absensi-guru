@@ -30,9 +30,11 @@
       padding: 10px;
     }
     /* MEMASTIKAN TAMPILAN KAMERA TIDAK MIRROR */
-    #reader video {
-    transform: none !important;
-   }
+#reader video,
+#reader canvas {
+  transform: scaleX(1) !important;
+  -webkit-transform: scaleX(1) !important;
+}
 
     #hasil {
       font-size: 20px;
