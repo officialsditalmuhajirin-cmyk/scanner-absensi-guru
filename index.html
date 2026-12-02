@@ -357,12 +357,24 @@
           }
         }
 
-        scanner.start(
+       scanner.start(
   kameraId,
   {
     fps: 15,
     disableFlip: true,
-    formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE]
+
+    qrbox: function(viewfinderWidth, viewfinderHeight) {
+      const ukuran =
+        Math.floor(
+          Math.min(viewfinderWidth, viewfinderHeight) * 0.85
+        );
+
+      return {
+        width: ukuran,
+        height: ukuran
+      };
+    }
+
   },
   berhasilScan,
   gagalScan
