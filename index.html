@@ -362,19 +362,11 @@
   {
     fps: 15,
     disableFlip: true,
-
-    qrbox: function(viewfinderWidth, viewfinderHeight) {
-      const ukuran =
-        Math.floor(
-          Math.min(viewfinderWidth, viewfinderHeight) * 0.85
-        );
-
-      return {
-        width: ukuran,
-        height: ukuran
-      };
-    }
-
+    qrbox: {
+      width: 250,
+      height: 250
+    },
+    formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE]
   },
   berhasilScan,
   gagalScan
