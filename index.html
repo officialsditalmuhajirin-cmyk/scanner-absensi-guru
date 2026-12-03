@@ -336,51 +336,57 @@
 
     function gagalScan(errorMessage) {
       // Kesalahan pembacaan sementara diabaikan.
+    }   
+    
+const scanner = new Html5Qrcode("reader");
+
+Html5Qrcode.getCameras()
+  .then(function(devices) {
+
+    if (!devices || !devices.length) {
+      hasil.innerText = "Kamera tidak ditemukan.";
+      return;
     }
 
-    const scanner = new Html5Qrcode("reader");
+    let kameraId = devices[0].id;
 
-    Html5Qrcode.getCameras()
-      .then(function(devices) {
-        if (!devices || !devices.length) {
-          hasil.innerText = "Kamera tidak ditemukan.";
-          return;
-        }
+    for (let i = 0; i < devices.length; i++) {
+      if (
+        devices[i].label &&
+        devices[i].label.toLowerCase().includes("usb")
+      ) {
+        kameraId = devices[i].id;
+        break;
+      }
+    }
 
-        let kameraId = devices[0].id;
+    scanner.start(
+      kameraId,
+      {
+        fps: 15,
+        disableFlip: true,
+        formatsToSupport: [
+          Html5QrcodeSupportedFormats.QR_CODE
+        ]
+      },
+      berhasilScan,
+      gagalScan
+    )
+    .then(function() {
+      hasil.innerText =
+        "Kamera aktif.\n\n" +
+        "Silakan arahkan QR Code ke kamera.";
+    })
+    .catch(function(error) {
+      hasil.innerText =
+        "Kamera tidak dapat dibuka:\n" + error;
+    });
 
-        for (let i = 0; i < devices.length; i++) {
-          if (
-            devices[i].label &&
-            devices[i].label.toLowerCase().includes("usb")
-          ) {
-            kameraId = devices[i].id;
-            break;
-          }
-        }
-      
-
-scanner.start(
-  kameraId,
-  {
-    fps: 15,
-    disableFlip: true,
-    formatsToSupport: [
-      Html5QrcodeSupportedFormats.QR_CODE
-    ]
-  },
-  berhasilScan,
-  gagalScan
-)
-.then(function() {
-  hasil.innerText =
-    "Kamera aktif.\n\n" +
-    "Silakan arahkan QR Code ke kamera.";
-})
-.catch(function(error) {
-  hasil.innerText =
-    "Kamera tidak dapat dibuka:\n" + error;
-});
+  })
+  .catch(function(error) {
+    hasil.innerText =
+      "Tidak dapat mengakses kamera:\n" + error;
+  });
 
   </script>
 </body>
