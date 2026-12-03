@@ -358,33 +358,28 @@
             break;
           }
         }
-
-       scanner.start(
+      
+scanner.start(
   kameraId,
   {
     fps: 15,
     disableFlip: true,
-    formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE]
-  },
-    formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE]
+    formatsToSupport: [
+      Html5QrcodeSupportedFormats.QR_CODE
+    ]
   },
   berhasilScan,
   gagalScan
 )
-        .then(function() {
-          hasil.innerText =
-            "Kamera aktif.\n\n" +
-            "Silakan arahkan QR Code ke kamera.";
-        })
-        .catch(function(error) {
-          hasil.innerText =
-            "Kamera tidak dapat dibuka:\n" + error;
-        });
-      })
-      .catch(function(error) {
-        hasil.innerText =
-          "Tidak dapat mengakses kamera:\n" + error;
-      });
+.then(function() {
+  hasil.innerText =
+    "Kamera aktif.\n\n" +
+    "Silakan arahkan QR Code ke kamera.";
+})
+.catch(function(error) {
+  hasil.innerText =
+    "Kamera tidak dapat dibuka:\n" + error;
+});
   </script>
 </body>
 </html>
