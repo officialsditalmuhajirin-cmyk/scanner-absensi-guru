@@ -151,22 +151,35 @@ scannerUSB.addEventListener("keydown", function(event) {
       setTimeout(fokusScannerUSB, 300);
     }
 
-    // FUNGSI SUARA
-    function bicara(pesan) {
-      if (!suaraAktif || !("speechSynthesis" in window)) {
-        return;
-      }
+   
+ // FUNGSI SUARA
+function bicara(pesan) {
+  if (!suaraAktif || !("speechSynthesis" in window)) {
+    return;
+  }
 
-      window.speechSynthesis.cancel();
+  window.speechSynthesis.cancel();
 
-      const suara = new SpeechSynthesisUtterance(pesan);
-      suara.lang = "id-ID";
-      suara.rate = 0.85;
-      suara.pitch = 1.1;
-      suara.volume = 0.7;
+  const daftarSuara = window.speechSynthesis.getVoices();
 
-      window.speechSynthesis.speak(suara);
-    }
+  const suaraIndonesia = daftarSuara.find(function(v) {
+    return v.name === "Google Bahasa Indonesia";
+  });
+
+  const suara = new SpeechSynthesisUtterance(pesan);
+
+  suara.lang = "id-ID";
+
+  if (suaraIndonesia) {
+    suara.voice = suaraIndonesia;
+  }
+
+  suara.rate = 0.9;
+  suara.pitch = 1;
+  suara.volume = 0.8;
+
+  window.speechSynthesis.speak(suara);
+}
 
     // WEB APP SDIT
     const URL_SDIT =
