@@ -103,7 +103,32 @@
     const hasil = document.getElementById("hasil");
     const statusSuara = document.getElementById("statusSuara");
     const tombolSuara = document.getElementById("tombolSuara");
+    const scannerUSB = document.getElementById("scannerUSB");
 
+// Menyiapkan fokus untuk mesin scanner USB
+function fokusScannerUSB() {
+  scannerUSB.focus();
+}
+
+// Menerima hasil scan dari PANDA PRJ-666
+scannerUSB.addEventListener("keydown", function(event) {
+
+  if (event.key === "Enter") {
+
+    event.preventDefault();
+
+    const hasilScan = scannerUSB.value.trim();
+
+    scannerUSB.value = "";
+
+    if (hasilScan) {
+      berhasilScan(hasilScan);
+    }
+
+    fokusScannerUSB();
+  }
+
+});
     let suaraAktif = false;
 
     // AKTIFKAN SUARA
@@ -123,6 +148,7 @@
         "Suara notifikasi sudah aktif.";
 
       bicara("Suara notifikasi absensi sudah aktif.");
+      setTimeout(fokusScannerUSB, 300);
     }
 
     // FUNGSI SUARA
@@ -213,6 +239,9 @@
         hasil.innerText =
           "Kamera aktif.\n\n" +
           "Silakan arahkan QR Code ke kamera.";
+        
+        fokusScannerUSB();
+
       }, 5000);
     }
 
@@ -328,6 +357,7 @@
           hasil.innerText =
             "Kamera aktif.\n\n" +
             "Silakan arahkan QR Code ke kamera.";
+          fokusScannerUSB();
         }, 5000);
       };
 
@@ -408,7 +438,10 @@ Html5Qrcode.getCameras()
     hasil.innerText =
       "Tidak dapat mengakses kamera:\n" + error;
   });
-
+    
+// Fokus awal untuk scanner USB PANDA
+fokusScannerUSB();
+    
   </script>
 </body>
 </html>
